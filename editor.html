@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Studio Editor — Ardhi Mahesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .editor-shell {
+      padding: 28px 0 64px;
+    }
+    .editor-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .editor-topbar h1 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin: 0 0 4px;
+    }
+    .editor-topbar p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .editor-nav {
+      padding: 12px;
+      position: sticky;
+      top: 90px;
+      display: grid;
+      gap: 6px;
+    }
+    .editor-tab-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .editor-tab-btn:hover {
+      background: rgba(148, 163, 184, 0.08);
+      color: var(--text);
+    }
+    .editor-tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .editor-panel {
+      padding: 26px;
+      display: grid;
+      gap: 22px;
+    }
+    .editor-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .editor-panel-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin: 0;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .form-field {
+      display: grid;
+      gap: 6px;
+    }
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+    .form-field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      border-color: var(--accent);
+    }
+    .form-field textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .hint-text {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+    .warn-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--warning);
+      background: rgba(245, 158, 11, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .dp-box {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px dashed var(--border-strong);
+      background: rgba(148, 163, 184, 0.04);
+    }
+    .dp-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+    }
+    .dp-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .repeat-card {
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(148, 163, 184, 0.04);
+      display: grid;
+      gap: 14px;
+    }
+    .repeat-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .repeat-card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #f87171;
+    }
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.24);
+    }
+    .howto-box {
+      padding: 16px 18px;
+      border-radius: 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .howto-box code {
+      font-family: var(--font-mono);
+      background: rgba(2, 6, 23, 0.35);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .sticky-savebar {
+      position: sticky;
+      bottom: 16px;
+      z-index: 30;
+      margin-top: 24px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bg-elevated);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-lg);
+    }
+    .sticky-savebar-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 860px) {
+      .editor-layout,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .editor-nav {
+        position: static;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">AM</span>
+        <span class="brand-text">
+          <span class="brand-name">Portfolio Studio</span>
+          <span class="brand-sub">Visual Content Editor</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">Back to Live Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container editor-shell">
+    <div class="editor-topbar glass-card">
+      <div>
+        <h1>Edit Your Portfolio Anytime</h1>
+        <p>Update your DP, LinkedIn/GitHub URLs, projects, skills, or experience — then preview or download <code>portfolio-data.js</code>.</p>
+      </div>
+      <div class="editor-actions">
+        <button id="previewBtn" class="btn btn-secondary btn-sm" type="button">Preview Changes</button>
+        <button id="downloadJsBtn" class="btn btn-primary btn-sm" type="button">Download portfolio-data.js</button>
+        <button id="exportJsonBtn" class="btn btn-ghost btn-sm" type="button">Export JSON</button>
+        <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+          Import JSON
+          <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="resetBtn" class="btn btn-danger btn-sm" type="button">Reset Draft</button>
+      </div>
+    </div>
+
+    <div class="howto-box" style="margin-bottom:24px;">
+      <strong>How saving works:</strong> Edits auto-save to your browser immediately so you can click <strong>Preview Changes</strong>. To make updates permanent on your website (GitHub Pages / Netlify / Vercel / local folder), click <strong>Download portfolio-data.js</strong> and replace the existing <code>portfolio-data.js</code> file in your project folder.
+    </div>
+
+    <div class="editor-layout">
+      <aside class="editor-nav glass-card" aria-label="Editor Sections">
+        <button class="editor-tab-btn active" data-tab="profile" type="button">Profile &amp; DP</button>
+        <button class="editor-tab-btn" data-tab="links" type="button">LinkedIn &amp; Links</button>
+        <button class="editor-tab-btn" data-tab="projects" type="button">Projects</button>
+        <button class="editor-tab-btn" data-tab="experience" type="button">Experience</button>
+        <button class="editor-tab-btn" data-tab="skills" type="button">Skills</button>
+        <button class="editor-tab-btn" data-tab="education" type="button">Education &amp; Certs</button>
+      </aside>
+
+      <section id="editorPanel" class="editor-panel glass-card"></section>
+    </div>
+
+    <div class="sticky-savebar glass-card">
+      <span class="sticky-savebar-note">Changes auto-save in browser. Download <code>portfolio-data.js</code> to save to your folder.</span>
+      <div class="editor-actions">
+        <button id="previewBtnBottom" class="btn btn-secondary btn-sm" type="button">Preview Changes</button>
+        <button id="downloadJsBtnBottom" class="btn btn-primary btn-sm" type="button">Download portfolio-data.js</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="portfolio-data.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

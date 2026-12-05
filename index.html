@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ardhi Mahesh — Generative AI &amp; LLM Systems Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Ardhi Mahesh — Generative AI, LLM Applications, Multi-Agent LangGraph, Self-RAG &amp; Corrective RAG Engineer with 4.7 years of Hewlett Packard enterprise operations experience."
+  />
+  <meta property="og:title" content="Ardhi Mahesh — Generative AI &amp; LLM Systems Engineer" />
+  <meta
+    property="og:description"
+    content="Multi-Agent LangGraph, Self-RAG, Corrective RAG, FastAPI, Docker &amp; AWS EC2 systems built on 4.7 years of HP enterprise incident RCA."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient grid & radial glow -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+  </div>
+
+  <!-- Draft preview banner (only shown when previewing edits from editor.html) -->
+  <div id="draftBanner" class="draft-banner hidden" role="status">
+    <div class="container draft-banner-inner">
+      <span>
+        <strong>Draft Preview Mode</strong> — Viewing local edits from your browser. Export
+        <code>portfolio-data.js</code> in the editor to make changes permanent.
+      </span>
+      <div class="draft-banner-actions">
+        <a href="editor.html" class="btn btn-sm btn-primary">Back to Editor</a>
+        <button id="exitPreviewBtn" class="btn btn-sm btn-ghost" type="button">Exit Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Ardhi Mahesh Home">
+        <span class="brand-mark" id="navInitials">AM</span>
+        <span class="brand-text">
+          <span class="brand-name" id="navName">Ardhi Mahesh</span>
+          <span class="brand-sub">GenAI &amp; LLM Systems</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a id="navGithub" href="#" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub Profile" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+        </a>
+        <a id="navLinkedin" href="#" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn Profile" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+          </svg>
+        </a>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle Dark / Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm hide-xs">Let's Connect</a>
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="mobile-menu hidden">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="availabilityBadge">Open to AI / GenAI Engineering Roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span id="heroName">Ardhi Mahesh</span>
+          </h1>
+
+          <p class="hero-headline" id="heroHeadline">
+            Generative AI | LLM Applications | RAG | LangGraph
+          </p>
+
+          <p class="hero-subheadline" id="heroSubheadline"></p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore AI Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a id="heroLinkedin" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a id="heroGithub" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <button id="heroCopyEmail" class="btn btn-ghost" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copy Email</span>
+            </button>
+            <a id="heroResumeBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost hidden">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3" />
+              </svg>
+              <span>Resume PDF</span>
+            </a>
+          </div>
+
+          <div id="heroExtraLinks" class="extra-links-row"></div>
+        </div>
+
+        <!-- Profile & Recruiter Snapshot Card -->
+        <aside class="hero-card glass-card" aria-label="Candidate Snapshot">
+          <div class="profile-header">
+            <div class="avatar-ring">
+              <img id="avatarImage" class="avatar-img hidden" alt="Ardhi Mahesh profile photo" />
+              <div id="avatarFallback" class="avatar-fallback" aria-hidden="true">AM</div>
+            </div>
+            <div class="profile-meta">
+              <div class="profile-card-name" id="cardName">Ardhi Mahesh</div>
+              <div class="profile-location">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span id="heroLocation">Hyderabad, Telangana, India</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="profile-summary" id="heroSummary"></p>
+
+          <div class="stats-grid" id="heroStats"></div>
+
+          <div class="terminal-snippet">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <code class="terminal-code">
+              <span class="t-muted">$ focus:</span> LangGraph · Self-RAG · CRAG · FastAPI · AWS EC2
+            </code>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Flagship Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Selected Engineering Work</span>
+            <h2 class="section-title">Production-Minded AI Systems</h2>
+            <p class="section-desc">
+              Click any architecture stage inside a project to inspect how logs, retrieval, evaluation, and safety gates flow end-to-end.
+            </p>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Technical Capabilities Matrix -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <span class="section-eyebrow">Technical Stack</span>
+            <h2 class="section-title">Skills &amp; Tooling</h2>
+            <p class="section-desc">
+              Filter by category or search for a specific framework, vector store, or cloud tool.
+            </p>
+          </div>
+          <div class="skill-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="skillSearchInput"
+              type="search"
+              placeholder="Filter skills (e.g. LangGraph, Pinecone, Docker)..."
+              aria-label="Filter technical skills"
+            />
+          </div>
+        </div>
+
+        <div id="skillFilterTabs" class="filter-tabs" role="tablist" aria-label="Skill categories"></div>
+        <div id="skillsGrid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Career Trajectory & Experience -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Career Trajectory</span>
+          <h2 class="section-title">Experience &amp; AI Engineering</h2>
+          <p class="section-desc">
+            4.7 years of frontline enterprise incident operations at Hewlett Packard paired with intensive hands-on Generative AI systems engineering.
+          </p>
+        </div>
+
+        <div class="domain-bridge glass-card">
+          <div class="domain-bridge-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" />
+            </svg>
+          </div>
+          <div>
+            <strong>Why Enterprise Support + GenAI Matters:</strong>
+            <span>
+              Real-world L1/L2 escalation triage, SLA governance, and root-cause analysis at HP directly inform the safety gates, runbook retrieval, and Human-in-the-Loop workflows in my AI incident systems.
+            </span>
+          </div>
+        </div>
+
+        <div id="experienceTimeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Academic &amp; Credentials</span>
+          <h2 class="section-title">Education &amp; Certifications</h2>
+        </div>
+
+        <div class="credentials-layout">
+          <div class="credentials-col">
+            <h3 class="subsection-title">Education</h3>
+            <div id="educationList" class="stack-list"></div>
+          </div>
+          <div class="credentials-col">
+            <h3 class="subsection-title">Certifications &amp; Training</h3>
+            <div id="certificationsList" class="stack-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recruiter Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card glass-card">
+          <div class="contact-copy">
+            <span class="section-eyebrow">Recruiter &amp; Hiring Connect</span>
+            <h2 class="section-title">Ready to Contribute to Your AI Team</h2>
+            <p class="section-desc">
+              Looking for an engineer who can build reliable LLM, RAG, and LangGraph backends — and understands production incidents from the trenches? Let's talk.
+            </p>
+            <div class="contact-cta-row">
+              <a id="contactMailto" href="#" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Send Email</span>
+              </a>
+              <a id="contactLinkedin" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <span>Connect on LinkedIn</span>
+              </a>
+              <a id="contactGithub" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <span>View GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <div class="contact-value-row">
+                <span id="contactEmailText" class="contact-value">Ardhimahesh96@gmail.com</span>
+                <button id="copyEmailBtn" class="mini-copy-btn" type="button">Copy</button>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Phone</span>
+              <div class="contact-value-row">
+                <span id="contactPhoneText" class="contact-value">+91 89848 74751</span>
+                <button id="copyPhoneBtn" class="mini-copy-btn" type="button">Copy</button>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Location</span>
+              <div class="contact-value-row">
+                <span id="contactLocationText" class="contact-value">Hyderabad, Telangana, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footerCopy">© 2026 Ardhi Mahesh. Built for clarity, speed, and engineering depth.</p>
+      <div class="footer-links">
+        <a id="footerLinkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a id="footerGithub" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="editor.html" class="footer-edit-link" title="Open Portfolio Visual Editor (Shortcut: Shift + E)">
+          Customize Portfolio
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Deep-Dive Modal -->
+  <div id="projectModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog glass-card">
+      <div class="modal-header">
+        <div>
+          <span id="modalCategory" class="badge"></span>
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <p id="modalSubtitle" class="modal-subtitle"></p>
+        </div>
+        <button id="modalCloseBtn" class="icon-btn" type="button" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="portfolio-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
